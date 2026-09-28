@@ -3,12 +3,14 @@
 A [Claude skill](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview)
 that teaches Claude to build and maintain a **`project-index.md`** — a master map
 of a codebase that any AI assistant can read in one call to orient itself, instead
-of crawling the filesystem.
-
-It's designed to pair with the [Claude Bridge](https://github.com/ranvel/claude-bridge-macos)
-macOS app: Claude Bridge serves a project's files over MCP and reads
+of crawling the filesystem. Claude Bridge serves a project's files over MCP and reads
 `project-index.md` via its `get_project_index` tool; this skill is what produces
 and maintains that file.
+
+## Please fork this!
+
+This is designed to pair with the [Claude Bridge](https://github.com/ranvel/claude-bridge-macos)
+macOS app. But it is only a generic template. Feel free to fork this and modify it to suit your specific needs.  
 
 ## What's in here
 

@@ -72,7 +72,14 @@ one-line description; reading more wastes context for no gain in map quality.
    from the filename.
 5. Group entries by directory under `###` headings, following the template exactly.
 6. Stamp the "Last updated" line with today's date.
-7. Write the file (or hand it to the user to save — see the constraint above).
+7. Maintain the `> About:` line (second blockquote line, directly under the
+   "Auto-maintained" line): a one-line project description ending in
+   `(as of YYYY-MM-DD)`, with the date refreshed every indexing pass. The
+   description must **differentiate this project from sibling checkouts and
+   near-duplicates** — in the user's words where they've provided them. Tools
+   like claude-bridge's `list_roots` show this line when listing projects, so
+   two projects with interchangeable descriptions defeat its purpose.
+8. Write the file (or hand it to the user to save — see the constraint above).
 
 This is read-only recon. Make no code changes. Expect anywhere from ~50 to ~500
 entries depending on project size; for very large trees, list the directories that
@@ -86,6 +93,7 @@ Follow this structure exactly:
 # {PROJECT_NAME} — Project Index
 
 > Auto-maintained by Claude. Last updated: YYYY-MM-DD
+> About: {one-line project description} (as of YYYY-MM-DD)
 
 ## Project Structure
 
@@ -138,6 +146,11 @@ Once an index exists, keep it honest. Update `project-index.md` whenever you:
 - Delete a file → remove its entry.
 - Notice it's stale during a recon → reconcile it against reality and refresh the
   date.
+- Learn how the user distinguishes this project from a similar one — for example
+  after Claude reports identical descriptions via claude-bridge's `list_roots` and
+  the user explains how the projects differ → integrate their answer into this
+  project's `> About:` line on the next indexing pass, and refresh its
+  `(as of …)` date.
 
 Prefer a targeted edit (add/move/remove the affected lines + bump the date) over
 regenerating the whole file. Regenerate fully only when the index has drifted far
